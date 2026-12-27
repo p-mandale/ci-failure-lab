@@ -7,4 +7,4 @@ ORDERS = [
 
 
 def order_total(order):
-    return order["price"] * order["quantity"]
+    return order["price"] + order["quantity"]
