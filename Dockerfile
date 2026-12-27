@@ -4,6 +4,7 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
+COPY gunicorn.conf.py .
 
 RUN useradd --no-create-home appuser
 USER appuser
