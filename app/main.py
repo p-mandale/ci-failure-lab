@@ -19,6 +19,6 @@ def create_app():
     def orders():
         return jsonify(
             [{**order, "total": order_total(order)} for order in ORDERS]
-        )
+        ), 201
 
     return app
