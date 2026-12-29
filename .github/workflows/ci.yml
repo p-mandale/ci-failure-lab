@@ -24,6 +24,12 @@ jobs:
         run: python -m flake8 app tests
       - name: Test
         run: python -m pytest
+      - name: Report status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=success -f context=unit-tests
 
   docker:
     needs: test
