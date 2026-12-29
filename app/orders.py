@@ -6,5 +6,5 @@ ORDERS = [
 ]
 
 
-def order_total(order):
+def order_total(order)
     return order["price"] * order["quantity"]
