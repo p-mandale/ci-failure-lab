@@ -23,7 +23,7 @@ jobs:
       - name: Lint
         run: python -m flake8 app tests
       - name: Test
-        run: python -m pytest
+        run: bash scripts/run_tests.sh
 
   docker:
     needs: test
