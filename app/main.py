@@ -3,7 +3,7 @@ import os
 
 from flask import Flask, jsonify
 
-from app.orders import ORDERS, order_total
+from app.orders import ORDERS, get_order_total
 
 
 def create_app():
@@ -18,7 +18,7 @@ def create_app():
     @app.get("/orders")
     def orders():
         return jsonify(
-            [{**order, "total": order_total(order)} for order in ORDERS]
+            [{**order, "total": get_order_total(order)} for order in ORDERS]
         )
 
     return app
