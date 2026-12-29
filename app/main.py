@@ -1,4 +1,5 @@
 """A small orders API, used to practise diagnosing CI failures."""
+import json
 import os
 
 from flask import Flask, jsonify
